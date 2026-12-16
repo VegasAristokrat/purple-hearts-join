@@ -4,234 +4,720 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Purple Hearts Minecraft-Server: Adresse und Beitritt in drei Schritten.">
-  <title>Purple Hearts · Server beitreten</title>
+  <meta name="description" content="Purple Hearts Minecraft-Server: Adresse und Beitritt in drei Schritten. Willkommen am Lagerfeuer.">
+  <meta name="theme-color" content="#0d0816">
+  <title>Purple Hearts · Willkommen am Lagerfeuer</title>
+  <link rel="icon" type="image/png" href="icon.png">
   <style>
-    :root {
-      --bg: #100c18;
-      --card: #1a1326;
-      --card-2: #21172f;
-      --line: rgba(213, 176, 255, 0.18);
-      --text: #f4effa;
-      --muted: #b9accb;
-      --accent: #c58cff;
-      --accent-2: #7de2d1;
-      --accent-ink: #1a0d2c;
+    @font-face {
+      font-family: 'Silkscreen';
+      src: url('assets/fonts/Silkscreen-Regular.ttf') format('truetype');
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
     }
+    @font-face {
+      font-family: 'Silkscreen';
+      src: url('assets/fonts/Silkscreen-Bold.ttf') format('truetype');
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      --night: #0b0713;
+      --night-2: #130c20;
+      --panel: rgba(22, 14, 36, 0.86);
+      --panel-solid: #171024;
+      --line: rgba(201, 164, 255, 0.18);
+      --line-strong: rgba(201, 164, 255, 0.36);
+      --text: #f6f0ff;
+      --muted: #bfb1d4;
+      --muted-2: #9283aa;
+      --purple: #b777ff;
+      --purple-light: #e4c7ff;
+      --pink: #ff92ef;
+      --lavender: #d9bbff;
+      --mint: #8cf0cf;
+      --amber: #ffb35e;
+      --ink: #1a0b2b;
+      --pixel: 'Silkscreen', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    }
+
     * { box-sizing: border-box; }
-    html { background: var(--bg); }
+    html { background: var(--night); scroll-behavior: smooth; }
     body {
       margin: 0;
       min-height: 100vh;
+      overflow-x: hidden;
       color: var(--text);
-      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-      line-height: 1.55;
+      font-family: var(--sans);
+      line-height: 1.6;
       background:
-        radial-gradient(900px 520px at 15% -10%, rgba(150, 80, 255, 0.28), transparent 65%),
-        radial-gradient(800px 500px at 100% 0%, rgba(60, 190, 180, 0.16), transparent 60%),
-        linear-gradient(145deg, #0d0915 0%, #181022 55%, #100c18 100%);
+        radial-gradient(1000px 620px at 50% -16%, rgba(126, 67, 220, 0.34), transparent 66%),
+        radial-gradient(760px 500px at 96% 24%, rgba(236, 96, 214, 0.10), transparent 65%),
+        radial-gradient(700px 480px at 4% 40%, rgba(52, 169, 156, 0.08), transparent 65%),
+        linear-gradient(180deg, #0a0612 0%, #110a1c 42%, #0b0713 100%);
     }
-    .wrap {
-      width: min(760px, 100%);
+
+    /* Sternenhimmel */
+    .sky {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .sky::before,
+    .sky::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+    .sky::before {
+      opacity: 0.9;
+      background-image:
+        radial-gradient(1.6px 1.6px at 8% 14%, rgba(255,255,255,.85), transparent),
+        radial-gradient(1.2px 1.2px at 17% 34%, rgba(226,204,255,.7), transparent),
+        radial-gradient(1.8px 1.8px at 26% 9%, rgba(255,255,255,.72), transparent),
+        radial-gradient(1.2px 1.2px at 33% 24%, rgba(228,199,255,.55), transparent),
+        radial-gradient(1.4px 1.4px at 41% 12%, rgba(255,255,255,.65), transparent),
+        radial-gradient(1.2px 1.2px at 52% 29%, rgba(255,255,255,.5), transparent),
+        radial-gradient(1.8px 1.8px at 61% 8%, rgba(255,255,255,.8), transparent),
+        radial-gradient(1.2px 1.2px at 71% 22%, rgba(217,187,255,.66), transparent),
+        radial-gradient(1.5px 1.5px at 78% 5%, rgba(255,255,255,.75), transparent),
+        radial-gradient(1.2px 1.2px at 86% 30%, rgba(255,255,255,.48), transparent),
+        radial-gradient(1.8px 1.8px at 94% 13%, rgba(255,255,255,.72), transparent),
+        radial-gradient(1.1px 1.1px at 6% 48%, rgba(255,255,255,.42), transparent),
+        radial-gradient(1.2px 1.2px at 22% 56%, rgba(217,187,255,.34), transparent),
+        radial-gradient(1.4px 1.4px at 91% 47%, rgba(255,255,255,.4), transparent),
+        radial-gradient(1.1px 1.1px at 67% 44%, rgba(255,255,255,.3), transparent);
+    }
+    .sky::after {
+      opacity: 0.65;
+      background-image:
+        radial-gradient(1px 1px at 12% 73%, rgba(255,255,255,.35), transparent),
+        radial-gradient(1px 1px at 29% 66%, rgba(228,199,255,.3), transparent),
+        radial-gradient(1.3px 1.3px at 44% 79%, rgba(255,255,255,.3), transparent),
+        radial-gradient(1px 1px at 58% 60%, rgba(255,255,255,.25), transparent),
+        radial-gradient(1.2px 1.2px at 72% 72%, rgba(217,187,255,.32), transparent),
+        radial-gradient(1px 1px at 83% 63%, rgba(255,255,255,.28), transparent),
+        radial-gradient(1.1px 1.1px at 96% 69%, rgba(255,255,255,.3), transparent);
+    }
+
+    .sparkle {
+      position: fixed;
+      z-index: 0;
+      color: rgba(226, 196, 255, 0.65);
+      font-family: var(--pixel);
+      font-size: 14px;
+      line-height: 1;
+      pointer-events: none;
+      text-shadow: 0 0 12px rgba(183, 119, 255, 0.8);
+      animation: twinkle 5s ease-in-out infinite;
+    }
+    .sparkle.s1 { top: 12%; left: 7%; }
+    .sparkle.s2 { top: 27%; right: 8%; animation-delay: -1.8s; font-size: 18px; }
+    .sparkle.s3 { top: 52%; left: 4%; animation-delay: -3.2s; font-size: 12px; }
+    .sparkle.s4 { top: 8%; right: 22%; animation-delay: -0.9s; }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    /* Wald- und Lagerfeuer-Silhouette */
+    .scene {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 0;
+      height: min(38vh, 340px);
+      pointer-events: none;
+      opacity: 0.92;
+      mask-image: linear-gradient(to top, #000 35%, rgba(0,0,0,.75) 70%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to top, #000 35%, rgba(0,0,0,.75) 70%, transparent 100%);
+    }
+    .scene svg { display: block; width: 100%; height: 100%; }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      width: min(880px, 100%);
+      min-height: 100vh;
       margin: 0 auto;
-      padding: clamp(22px, 5vw, 56px) 18px 42px;
+      padding: clamp(24px, 4.2vw, 46px) 20px clamp(90px, 10.5vh, 118px);
     }
-    .card {
-      background: linear-gradient(180deg, rgba(34, 24, 52, 0.96), rgba(22, 15, 36, 0.96));
+    main { flex: 1 0 auto; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 0 4px 24px;
+    }
+    .platform {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-family: var(--pixel);
+      font-size: 0.64rem;
+      letter-spacing: 0.04em;
+      padding: 8px 14px;
       border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: clamp(22px, 4.5vw, 42px);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      border-radius: 999px;
+      background: rgba(12, 7, 22, 0.56);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
     }
-    .eyebrow {
-      color: var(--accent-2);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      margin: 0 0 8px;
+    .platform .orb {
+      width: 7px;
+      height: 7px;
+      border-radius: 1px;
+      background: var(--mint);
+      box-shadow: 0 0 10px rgba(140, 240, 207, 0.85);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(14px, 2.4vw, 24px);
+      margin: clamp(17px, 2.5vw, 23px) 8px 10px;
+    }
+    .icon-frame {
+      flex: 0 0 auto;
+      width: clamp(68px, 10vw, 94px);
+      aspect-ratio: 1;
+      padding: 8px;
+      border: 2px solid rgba(220, 187, 255, 0.46);
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(94, 52, 145, 0.45), rgba(23, 13, 38, 0.92));
+      box-shadow:
+        0 0 0 4px rgba(68, 38, 108, 0.32),
+        0 0 42px rgba(166, 95, 255, 0.36),
+        inset 0 0 18px rgba(255, 255, 255, 0.07);
+    }
+    .icon-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 7px;
+      image-rendering: pixelated;
     }
     h1 {
       margin: 0;
-      font-size: clamp(2rem, 6vw, 3.1rem);
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-    }
-    .lede {
-      color: var(--muted);
-      font-size: 1.03rem;
-      margin: 12px 0 26px;
-      max-width: 58ch;
-    }
-    .address-box {
-      background: var(--card-2);
-      border: 1px solid rgba(197, 140, 255, 0.32);
-      border-radius: 16px;
-      padding: 18px;
-      margin: 0 0 22px;
-    }
-    .address-label {
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
+      font-family: var(--pixel);
+      font-weight: 700;
+      font-size: clamp(2rem, 5.6vw, 3.5rem);
+      line-height: 0.98;
+      letter-spacing: -0.035em;
       text-transform: uppercase;
-      margin-bottom: 6px;
+      background: linear-gradient(180deg, #fbf2ff 0%, #e7cbff 26%, #c18aff 58%, #9a58f2 86%, #7d3bd4 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter:
+        drop-shadow(0 3px 0 rgba(30, 12, 54, 0.95))
+        drop-shadow(0 0 26px rgba(176, 103, 255, 0.38));
+      white-space: nowrap;
+    }
+    .tagline {
+      max-width: 55ch;
+      margin: 14px auto 0;
+      color: var(--muted);
+      font-size: clamp(0.96rem, 1.8vw, 1.05rem);
+    }
+    .tagline strong { color: var(--lavender); font-weight: 650; }
+
+    .pixel-rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin: 2px auto 20px;
+      color: var(--purple);
+      font-family: var(--pixel);
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .pixel-rule::before,
+    .pixel-rule::after {
+      content: "";
+      width: min(92px, 16vw);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(183, 119, 255, 0.55));
+    }
+    .pixel-rule::after { transform: scaleX(-1); }
+
+    /* Karten */
+    .join-card,
+    .steps-card,
+    .note-card {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(30, 20, 49, 0.90), rgba(18, 11, 30, 0.92));
+      box-shadow:
+        0 22px 65px rgba(0, 0, 0, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(10px);
+    }
+    .join-card::before,
+    .steps-card::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 24px;
+      right: 24px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(236, 191, 255, 0.74), transparent);
+    }
+
+    .join-card {
+      padding: clamp(20px, 4vw, 30px);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .join-card::after {
+      content: "";
+      position: absolute;
+      top: -70px;
+      right: -60px;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(197, 126, 255, 0.12), transparent 68%);
+      pointer-events: none;
+    }
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .section-kicker {
+      margin: 0;
+      color: var(--lavender);
+      font-family: var(--pixel);
+      font-size: 0.66rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .whitelist {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--mint);
+      font-size: 0.78rem;
+      font-weight: 650;
+      padding: 5px 10px;
+      border: 1px solid rgba(140, 240, 207, 0.22);
+      border-radius: 999px;
+      background: rgba(80, 204, 166, 0.075);
+    }
+    .whitelist::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 8px rgba(140, 240, 207, 0.85);
+    }
+    .address-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin: 4px 0 6px;
     }
     .address {
+      flex: 1 1 310px;
       display: block;
       color: #fff;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-      font-size: clamp(1.22rem, 4.6vw, 2rem);
-      font-weight: 700;
-      letter-spacing: 0.01em;
+      font-size: clamp(1.35rem, 4.8vw, 2.15rem);
+      font-weight: 750;
+      letter-spacing: 0.005em;
+      line-height: 1.25;
       overflow-wrap: anywhere;
       user-select: all;
-      padding: 2px 0 12px;
+      text-shadow: 0 0 22px rgba(185, 122, 255, 0.28);
     }
     .copy {
       appearance: none;
       border: 0;
-      border-radius: 11px;
-      background: linear-gradient(135deg, var(--accent), #f0b5ff);
-      color: var(--accent-ink);
+      border-radius: 8px;
       cursor: pointer;
+      color: var(--ink);
       font: inherit;
+      font-size: 0.93rem;
       font-weight: 800;
-      font-size: 0.96rem;
-      padding: 11px 18px;
-      transition: transform 120ms ease, filter 120ms ease;
+      padding: 12px 18px;
+      background: linear-gradient(180deg, #e6c7ff 0%, #be8aff 45%, #a665ff 100%);
+      box-shadow:
+        0 4px 0 #5c318f,
+        0 9px 20px rgba(139, 75, 226, 0.28);
+      transition: transform 120ms ease, filter 120ms ease, box-shadow 120ms ease;
     }
     .copy:hover { filter: brightness(1.06); }
-    .copy:active { transform: translateY(1px); }
-    .copy:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
-    .status {
-      min-height: 1.4em;
-      margin-top: 8px;
-      color: var(--accent-2);
-      font-size: 0.9rem;
-      font-weight: 600;
+    .copy:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #5c318f, 0 5px 12px rgba(139, 75, 226, 0.2);
     }
-    .badges {
+    .copy:focus-visible { outline: 3px solid var(--mint); outline-offset: 4px; }
+    .status {
+      min-height: 1.35em;
+      margin: 5px 0 0;
+      color: var(--mint);
+      font-size: 0.86rem;
+      font-weight: 650;
+    }
+    .join-hint {
+      margin: 8px 0 0;
+      color: var(--muted-2);
+      font-size: 0.86rem;
+    }
+
+    .steps-card {
+      padding: clamp(20px, 4vw, 28px);
+    }
+    .steps-head {
       display: flex;
       flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
       gap: 8px;
-      list-style: none;
-      padding: 0;
-      margin: 0 0 26px;
-    }
-    .badges li {
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      color: var(--muted);
-      font-size: 0.82rem;
-      padding: 5px 11px;
-      background: rgba(255, 255, 255, 0.025);
+      margin-bottom: 18px;
     }
     h2 {
-      font-size: 1.08rem;
-      margin: 0 0 12px;
-      letter-spacing: -0.01em;
+      margin: 0;
+      font-family: var(--pixel);
+      font-size: clamp(1rem, 2.6vw, 1.22rem);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+    }
+    .steps-head span {
+      color: var(--muted-2);
+      font-size: 0.82rem;
     }
     .steps {
       list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
       margin: 0;
       padding: 0;
-      display: grid;
-      gap: 10px;
     }
-    .steps li {
-      display: flex;
-      gap: 13px;
-      align-items: flex-start;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(255, 255, 255, 0.055);
-      border-radius: 13px;
-      padding: 12px 14px;
+    .step {
+      position: relative;
+      min-height: 100%;
+      padding: 16px 15px 15px;
+      border: 1px solid rgba(223, 197, 255, 0.115);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.027);
     }
-    .num {
-      flex: 0 0 28px;
-      width: 28px;
-      height: 28px;
-      border-radius: 999px;
-      display: grid;
+    .step-no {
+      display: inline-grid;
       place-items: center;
-      background: rgba(197, 140, 255, 0.16);
-      color: var(--accent);
-      font-weight: 800;
-      font-size: 0.9rem;
-      margin-top: 1px;
+      min-width: 34px;
+      height: 28px;
+      margin-bottom: 10px;
+      padding: 0 6px;
+      border: 1px solid rgba(190, 138, 255, 0.32);
+      border-radius: 5px;
+      color: var(--purple-light);
+      background: rgba(144, 84, 220, 0.14);
+      font-family: var(--pixel);
+      font-size: 0.62rem;
+      line-height: 1;
     }
-    .steps strong { display: block; font-size: 0.98rem; }
-    .steps p { margin: 2px 0 0; color: var(--muted); font-size: 0.9rem; }
-    .note {
+    .step h3 {
+      margin: 0 0 5px;
+      color: var(--text);
+      font-size: 0.97rem;
+      line-height: 1.3;
+    }
+    .step p {
+      margin: 0;
       color: var(--muted);
-      font-size: 0.88rem;
-      border-left: 3px solid rgba(125, 226, 209, 0.45);
-      padding: 2px 0 2px 13px;
-      margin: 24px 0 0;
+      font-size: 0.86rem;
+      line-height: 1.55;
     }
+    .step code {
+      color: var(--lavender);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86em;
+      white-space: nowrap;
+    }
+
+    .note-card {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-top: 14px;
+      padding: 15px 18px;
+      background: linear-gradient(180deg, rgba(27, 18, 43, 0.74), rgba(16, 10, 27, 0.78));
+    }
+    .note-mark {
+      flex: 0 0 auto;
+      color: var(--amber);
+      font-family: var(--pixel);
+      font-size: 0.8rem;
+      line-height: 1.6;
+      text-shadow: 0 0 14px rgba(255, 179, 94, 0.45);
+    }
+    .note-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.87rem;
+    }
+    .note-card strong { color: var(--text); font-weight: 650; }
+
     footer {
-      color: rgba(185, 172, 203, 0.68);
-      font-size: 0.78rem;
-      margin-top: 26px;
+      margin-top: 22px;
       text-align: center;
+      color: #aa9abd;
+      font-size: 0.8rem;
+      text-shadow: 0 2px 12px rgba(7, 5, 12, 0.95);
     }
-    @media (max-width: 480px) {
-      .card { border-radius: 18px; }
-      .address-box { padding: 15px; }
+    footer .sig {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 5px;
+      color: rgba(235, 218, 255, 0.88);
+      font-family: var(--pixel);
+      font-size: 0.64rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    footer .sig i {
+      display: inline-block;
+      width: 4px;
+      height: 4px;
+      background: var(--purple);
+      transform: rotate(45deg);
+      opacity: 0.7;
+    }
+
+    @media (max-width: 700px) {
+      .brand { flex-direction: column; gap: 14px; }
+      h1 { white-space: normal; }
+      .steps { grid-template-columns: 1fr; }
+      .step { display: grid; grid-template-columns: auto 1fr; column-gap: 13px; align-items: start; }
+      .step-no { grid-row: 1 / span 2; margin-bottom: 0; margin-top: 1px; }
+      .step h3 { margin-top: 0; }
+      .step p { grid-column: 2; }
+      .scene { height: 25vh; opacity: 0.72; }
+      .sparkle.s3 { display: none; }
+    }
+    @media (max-width: 540px) {
+      .page { padding-top: 28px; }
+      .icon-frame { width: 74px; padding: 6px; border-radius: 12px; }
+      h1 { font-size: clamp(2rem, 11vw, 2.75rem); }
+      .address-row { align-items: stretch; }
+      .copy { width: 100%; }
+      .platform { font-size: 0.57rem; padding: 7px 11px; }
+      .note-mark { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sparkle { animation: none; opacity: 0.7; }
+      .copy { transition: none; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <main class="card">
-      <p class="eyebrow">PURPLE HEARTS · MINECRAFT JAVA</p>
-      <h1>Server beitreten</h1>
-      <p class="lede">Willkommen am Lagerfeuer. Öffne dein Purple-Hearts-Modpack und verbinde dich mit dieser Adresse.</p>
+  <div class="sky" aria-hidden="true"></div>
+  <span class="sparkle s1" aria-hidden="true">✦</span>
+  <span class="sparkle s2" aria-hidden="true">✦</span>
+  <span class="sparkle s3" aria-hidden="true">✦</span>
+  <span class="sparkle s4" aria-hidden="true">✦</span>
 
-      <div class="address-box">
-        <div class="address-label">Serveradresse</div>
-        <code class="address" id="address">179.67.238.211:25565</code>
-        <button class="copy" id="copy" type="button">Adresse kopieren</button>
-        <div class="status" id="status" role="status" aria-live="polite"></div>
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 1440 340" preserveAspectRatio="xMaxYMax slice" role="presentation">
+      <defs>
+        <radialGradient id="fireGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffd08a" stop-opacity="0.55"/>
+          <stop offset="30%" stop-color="#ff9a45" stop-opacity="0.24"/>
+          <stop offset="65%" stop-color="#d06533" stop-opacity="0.08"/>
+          <stop offset="100%" stop-color="#8e3b45" stop-opacity="0"/>
+        </radialGradient>
+        <g id="pine" fill="currentColor">
+          <rect x="-2" y="-18" width="4" height="18"/>
+          <rect x="-8" y="-28" width="16" height="10"/>
+          <rect x="-12" y="-40" width="24" height="12"/>
+          <rect x="-8" y="-52" width="16" height="12"/>
+          <rect x="-14" y="-64" width="28" height="12"/>
+          <rect x="-10" y="-76" width="20" height="12"/>
+          <rect x="-16" y="-88" width="32" height="12"/>
+          <rect x="-11" y="-100" width="22" height="12"/>
+          <rect x="-6" y="-112" width="12" height="12"/>
+          <rect x="-2" y="-122" width="4" height="10"/>
+        </g>
+        <g id="pineSmall" fill="currentColor">
+          <rect x="-2" y="-14" width="4" height="14"/>
+          <rect x="-7" y="-22" width="14" height="8"/>
+          <rect x="-10" y="-32" width="20" height="10"/>
+          <rect x="-7" y="-42" width="14" height="10"/>
+          <rect x="-12" y="-52" width="24" height="10"/>
+          <rect x="-8" y="-62" width="16" height="10"/>
+          <rect x="-13" y="-72" width="26" height="10"/>
+          <rect x="-8" y="-82" width="16" height="10"/>
+          <rect x="-4" y="-92" width="8" height="10"/>
+        </g>
+      </defs>
+
+      <circle cx="1154" cy="268" r="205" fill="url(#fireGlow)"/>
+
+      <!-- ferner Wald -->
+      <g style="color:#1a1229">
+        <use href="#pineSmall" transform="translate(40,326) scale(0.72)"/>
+        <use href="#pineSmall" transform="translate(108,332) scale(0.86)"/>
+        <use href="#pineSmall" transform="translate(180,330) scale(0.65)"/>
+        <use href="#pineSmall" transform="translate(252,334) scale(0.92)"/>
+        <use href="#pineSmall" transform="translate(330,330) scale(0.7)"/>
+        <use href="#pineSmall" transform="translate(404,334) scale(0.82)"/>
+        <use href="#pineSmall" transform="translate(480,330) scale(0.68)"/>
+        <use href="#pineSmall" transform="translate(554,334) scale(0.9)"/>
+        <use href="#pineSmall" transform="translate(630,332) scale(0.72)"/>
+        <use href="#pineSmall" transform="translate(700,334) scale(0.84)"/>
+        <use href="#pineSmall" transform="translate(782,331) scale(0.64)"/>
+        <use href="#pineSmall" transform="translate(860,335) scale(0.88)"/>
+        <use href="#pineSmall" transform="translate(940,331) scale(0.7)"/>
+        <use href="#pineSmall" transform="translate(1280,334) scale(0.68)"/>
+        <use href="#pineSmall" transform="translate(1360,331) scale(0.8)"/>
+        <use href="#pineSmall" transform="translate(1420,334) scale(0.62)"/>
+      </g>
+
+      <!-- mittlerer Wald -->
+      <g style="color:#120c1e">
+        <use href="#pine" transform="translate(8,350) scale(0.95)"/>
+        <use href="#pine" transform="translate(96,355) scale(1.06)"/>
+        <use href="#pine" transform="translate(170,348) scale(0.8)"/>
+        <use href="#pine" transform="translate(286,354) scale(1.02)"/>
+        <use href="#pine" transform="translate(364,349) scale(0.78)"/>
+        <use href="#pine" transform="translate(470,354) scale(1.0)"/>
+        <use href="#pine" transform="translate(566,350) scale(0.82)"/>
+        <use href="#pine" transform="translate(654,355) scale(1.04)"/>
+        <use href="#pine" transform="translate(752,350) scale(0.8)"/>
+        <use href="#pine" transform="translate(846,354) scale(1.0)"/>
+        <use href="#pine" transform="translate(958,349) scale(0.86)"/>
+        <use href="#pine" transform="translate(1260,350) scale(0.9)"/>
+        <use href="#pine" transform="translate(1330,354) scale(1.0)"/>
+        <use href="#pine" transform="translate(1434,350) scale(0.88)"/>
+      </g>
+
+      <!-- vorderer Wald -->
+      <g style="color:#0b0713">
+        <use href="#pine" transform="translate(46,360) scale(1.15)"/>
+        <use href="#pine" transform="translate(150,366) scale(1.28)"/>
+        <use href="#pine" transform="translate(246,360) scale(1.0)"/>
+        <use href="#pine" transform="translate(536,366) scale(1.16)"/>
+        <use href="#pine" transform="translate(620,360) scale(1.02)"/>
+        <use href="#pine" transform="translate(988,364) scale(1.22)"/>
+        <use href="#pine" transform="translate(1072,360) scale(1.0)"/>
+        <use href="#pine" transform="translate(1392,366) scale(1.26)"/>
+      </g>
+
+      <!-- Campfire -->
+      <g transform="translate(1154 284)">
+        <ellipse cx="0" cy="40" rx="60" ry="13" fill="#07050c" opacity="0.8"/>
+        <g fill="#3a2532">
+          <rect x="-26" y="30" width="52" height="8" rx="2" transform="rotate(11)"/>
+          <rect x="-26" y="30" width="52" height="8" rx="2" transform="rotate(-11)"/>
+        </g>
+        <g fill="#b86638">
+          <rect x="-18" y="31" width="36" height="4" rx="1"/>
+          <rect x="-13" y="28" width="26" height="3" rx="1" transform="rotate(8)"/>
+        </g>
+        <!-- pixel flames -->
+        <g>
+          <rect x="-18" y="4" width="36" height="26" rx="2" fill="#d96d38"/>
+          <rect x="-12" y="-10" width="24" height="18" rx="1" fill="#e88a43"/>
+          <rect x="-6" y="-20" width="12" height="12" fill="#f3a651"/>
+          <rect x="-20" y="14" width="8" height="12" fill="#c75c35"/>
+          <rect x="12" y="12" width="8" height="14" fill="#cf6539"/>
+          <rect x="-8" y="6" width="16" height="16" fill="#ffc36b"/>
+          <rect x="-3" y="12" width="6" height="8" fill="#fff0b5"/>
+          <rect x="3" y="-26" width="3" height="6" fill="#ffbe64"/>
+          <rect x="-10" y="-30" width="2" height="4" fill="#ffd58b"/>
+          <rect x="9" y="-20" width="2" height="5" fill="#ffd58b"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="page">
+    <header class="hero">
+      <div class="platform"><span class="orb" aria-hidden="true"></span>MINECRAFT JAVA · NEOFORGE 1.21.1</div>
+      <div class="brand">
+        <div class="icon-frame">
+          <img src="icon.png" width="64" height="64" alt="Purple Hearts Pixel-Herz-Logo">
+        </div>
+        <h1>Purple Hearts</h1>
       </div>
+      <p class="tagline"><strong>Willkommen am Lagerfeuer.</strong> Ein ruhiger Platz unter Sternen, ein wärmendes Feuer und eine Welt, die wir gemeinsam entdecken.</p>
+    </header>
 
-      <ul class="badges" aria-label="Serverdetails">
-        <li>Java Edition</li>
-        <li>NeoForge 1.21.1</li>
-        <li>Whitelist aktiv</li>
-      </ul>
+    <div class="pixel-rule" aria-hidden="true">✦</div>
 
-      <section aria-labelledby="steps-title">
-        <h2 id="steps-title">So kommst du drauf</h2>
+    <main>
+      <section class="join-card" aria-labelledby="address-kicker">
+        <div class="card-top">
+          <p class="section-kicker" id="address-kicker">Serveradresse</p>
+          <span class="whitelist">Whitelist aktiv</span>
+        </div>
+        <div class="address-row">
+          <code class="address" id="address">179.67.238.211:25565</code>
+          <button class="copy" id="copy" type="button">Adresse kopieren</button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <p class="join-hint">IP und Port in einem · einfach kopieren und im Spiel einfügen.</p>
+      </section>
+
+      <section class="steps-card" aria-labelledby="steps-title">
+        <div class="steps-head">
+          <h2 id="steps-title">So findest du ans Feuer</h2>
+          <span>In drei Schritten dabei</span>
+        </div>
         <ol class="steps">
-          <li>
-            <span class="num">1</span>
-            <div>
-              <strong>CurseForge öffnen</strong>
-              <p>Starte dein Purple-Hearts-Modpack für Minecraft 1.21.1 (NeoForge).</p>
-            </div>
+          <li class="step">
+            <span class="step-no">01</span>
+            <h3>Modpack starten</h3>
+            <p>Öffne dein Purple-Hearts-Profil in CurseForge: <strong>Minecraft 1.21.1</strong> mit <strong>NeoForge</strong>.</p>
           </li>
-          <li>
-            <span class="num">2</span>
-            <div>
-              <strong>Mehrspieler öffnen</strong>
-              <p>Wähle im Spiel <em>Mehrspieler</em> und dann <em>Server hinzufügen</em>.</p>
-            </div>
+          <li class="step">
+            <span class="step-no">02</span>
+            <h3>Server hinzufügen</h3>
+            <p>Gehe im Spiel auf <strong>Mehrspieler</strong> → <strong>Server hinzufügen</strong> und vergib einen Namen.</p>
           </li>
-          <li>
-            <span class="num">3</span>
-            <div>
-              <strong>Adresse einfügen und beitreten</strong>
-              <p>Füge <code>179.67.238.211:25565</code> als Serveradresse ein und klicke auf <em>Server beitreten</em>.</p>
-            </div>
+          <li class="step">
+            <span class="step-no">03</span>
+            <h3>Beitreten</h3>
+            <p>Trage <code>179.67.238.211:25565</code> als Adresse ein und klicke auf <strong>Server beitreten</strong>.</p>
           </li>
         </ol>
       </section>
 
-      <p class="note">Dein Minecraft-Name muss für die Whitelist freigeschaltet sein. Wenn der Server nicht antwortet, prüfe zuerst, ob du das richtige Modpack-Profil geöffnet hast.</p>
-      <footer>Purple Hearts · Community-Server</footer>
+      <aside class="note-card">
+        <span class="note-mark" aria-hidden="true">!</span>
+        <p><strong>Whitelist:</strong> Dein Minecraft-Name muss freigeschaltet sein. Falls der Server nicht antwortet, prüfe zuerst, ob du das richtige Modpack-Profil geöffnet hast.</p>
+      </aside>
     </main>
+
+    <footer>
+      <div class="sig"><span>Purple Hearts</span><i aria-hidden="true"></i><span>Willkommen am Lagerfeuer</span></div>
+      <div>Java Edition · 1.21.1 · NeoForge</div>
+    </footer>
   </div>
 
   <script>
