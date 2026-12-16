@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Purple Hearts Minecraft-Server: Adresse und Beitritt in drei Schritten.">
+  <title>Purple Hearts · Server beitreten</title>
+  <style>
+    :root {
+      --bg: #100c18;
+      --card: #1a1326;
+      --card-2: #21172f;
+      --line: rgba(213, 176, 255, 0.18);
+      --text: #f4effa;
+      --muted: #b9accb;
+      --accent: #c58cff;
+      --accent-2: #7de2d1;
+      --accent-ink: #1a0d2c;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.55;
+      background:
+        radial-gradient(900px 520px at 15% -10%, rgba(150, 80, 255, 0.28), transparent 65%),
+        radial-gradient(800px 500px at 100% 0%, rgba(60, 190, 180, 0.16), transparent 60%),
+        linear-gradient(145deg, #0d0915 0%, #181022 55%, #100c18 100%);
+    }
+    .wrap {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: clamp(22px, 5vw, 56px) 18px 42px;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(34, 24, 52, 0.96), rgba(22, 15, 36, 0.96));
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: clamp(22px, 4.5vw, 42px);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+    .eyebrow {
+      color: var(--accent-2);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      margin: 0 0 8px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 3.1rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+    .lede {
+      color: var(--muted);
+      font-size: 1.03rem;
+      margin: 12px 0 26px;
+      max-width: 58ch;
+    }
+    .address-box {
+      background: var(--card-2);
+      border: 1px solid rgba(197, 140, 255, 0.32);
+      border-radius: 16px;
+      padding: 18px;
+      margin: 0 0 22px;
+    }
+    .address-label {
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .address {
+      display: block;
+      color: #fff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: clamp(1.22rem, 4.6vw, 2rem);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      overflow-wrap: anywhere;
+      user-select: all;
+      padding: 2px 0 12px;
+    }
+    .copy {
+      appearance: none;
+      border: 0;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent), #f0b5ff);
+      color: var(--accent-ink);
+      cursor: pointer;
+      font: inherit;
+      font-weight: 800;
+      font-size: 0.96rem;
+      padding: 11px 18px;
+      transition: transform 120ms ease, filter 120ms ease;
+    }
+    .copy:hover { filter: brightness(1.06); }
+    .copy:active { transform: translateY(1px); }
+    .copy:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+    .status {
+      min-height: 1.4em;
+      margin-top: 8px;
+      color: var(--accent-2);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      padding: 0;
+      margin: 0 0 26px;
+    }
+    .badges li {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      padding: 5px 11px;
+      background: rgba(255, 255, 255, 0.025);
+    }
+    h2 {
+      font-size: 1.08rem;
+      margin: 0 0 12px;
+      letter-spacing: -0.01em;
+    }
+    .steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .steps li {
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.055);
+      border-radius: 13px;
+      padding: 12px 14px;
+    }
+    .num {
+      flex: 0 0 28px;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: rgba(197, 140, 255, 0.16);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-top: 1px;
+    }
+    .steps strong { display: block; font-size: 0.98rem; }
+    .steps p { margin: 2px 0 0; color: var(--muted); font-size: 0.9rem; }
+    .note {
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-left: 3px solid rgba(125, 226, 209, 0.45);
+      padding: 2px 0 2px 13px;
+      margin: 24px 0 0;
+    }
+    footer {
+      color: rgba(185, 172, 203, 0.68);
+      font-size: 0.78rem;
+      margin-top: 26px;
+      text-align: center;
+    }
+    @media (max-width: 480px) {
+      .card { border-radius: 18px; }
+      .address-box { padding: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="card">
+      <p class="eyebrow">PURPLE HEARTS · MINECRAFT JAVA</p>
+      <h1>Server beitreten</h1>
+      <p class="lede">Willkommen am Lagerfeuer. Öffne dein Purple-Hearts-Modpack und verbinde dich mit dieser Adresse.</p>
+
+      <div class="address-box">
+        <div class="address-label">Serveradresse</div>
+        <code class="address" id="address">179.67.238.211:25565</code>
+        <button class="copy" id="copy" type="button">Adresse kopieren</button>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+      </div>
+
+      <ul class="badges" aria-label="Serverdetails">
+        <li>Java Edition</li>
+        <li>NeoForge 1.21.1</li>
+        <li>Whitelist aktiv</li>
+      </ul>
+
+      <section aria-labelledby="steps-title">
+        <h2 id="steps-title">So kommst du drauf</h2>
+        <ol class="steps">
+          <li>
+            <span class="num">1</span>
+            <div>
+              <strong>CurseForge öffnen</strong>
+              <p>Starte dein Purple-Hearts-Modpack für Minecraft 1.21.1 (NeoForge).</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">2</span>
+            <div>
+              <strong>Mehrspieler öffnen</strong>
+              <p>Wähle im Spiel <em>Mehrspieler</em> und dann <em>Server hinzufügen</em>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">3</span>
+            <div>
+              <strong>Adresse einfügen und beitreten</strong>
+              <p>Füge <code>179.67.238.211:25565</code> als Serveradresse ein und klicke auf <em>Server beitreten</em>.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <p class="note">Dein Minecraft-Name muss für die Whitelist freigeschaltet sein. Wenn der Server nicht antwortet, prüfe zuerst, ob du das richtige Modpack-Profil geöffnet hast.</p>
+      <footer>Purple Hearts · Community-Server</footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var address = "179.67.238.211:25565";
+      var button = document.getElementById("copy");
+      var status = document.getElementById("status");
+
+      function showStatus(text) {
+        status.textContent = text;
+      }
+
+      function fallbackCopy() {
+        var area = document.createElement("textarea");
+        area.value = address;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+        document.body.removeChild(area);
+        return ok;
+      }
+
+      button.addEventListener("click", function () {
+        var done = function (ok) {
+          showStatus(ok ? "Kopiert: " + address : "Kopieren nicht möglich – bitte die Adresse markieren.");
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(address).then(function () { done(true); }, function () { done(fallbackCopy()); });
+        } else {
+          done(fallbackCopy());
+        }
+      });
+    }());
+  </script>
+</body>
+</html>
