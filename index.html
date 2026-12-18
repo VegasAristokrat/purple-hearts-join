@@ -46,6 +46,7 @@
     }
 
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     html { background: var(--night); scroll-behavior: smooth; }
     body {
       margin: 0;
@@ -509,6 +510,139 @@
       opacity: 0.7;
     }
 
+    /* Countdown bis zum Weltstart */
+    .countdown {
+      display: none;
+      max-width: 480px;
+      margin: 20px auto 0;
+    }
+    .countdown.is-visible { display: block; }
+    .countdown-kicker {
+      margin: 0 0 10px;
+      color: var(--lavender);
+      font-family: var(--pixel);
+      font-size: 0.66rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .countdown-clock {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: clamp(5px, 1.8vw, 12px);
+      font-family: var(--pixel);
+    }
+    .cd-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .cd-digits {
+      display: inline-grid;
+      place-items: center;
+      min-width: clamp(64px, 18vw, 96px);
+      padding: 13px 8px 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      color: #fff;
+      font-family: var(--pixel);
+      font-size: clamp(1.5rem, 6.4vw, 2.5rem);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      background: linear-gradient(180deg, rgba(45, 28, 71, 0.94), rgba(18, 11, 30, 0.95));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.075),
+        0 0 26px rgba(166, 95, 255, 0.2),
+        0 4px 0 rgba(30, 12, 54, 0.9);
+      text-shadow: 0 0 18px rgba(199, 142, 255, 0.55);
+    }
+    .cd-label {
+      color: var(--muted-2);
+      font-family: var(--pixel);
+      font-size: 0.55rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .cd-colon {
+      color: var(--purple);
+      font-family: var(--pixel);
+      font-size: clamp(1.25rem, 5vw, 2rem);
+      line-height: 1;
+      padding-top: clamp(13px, 3.6vw, 21px);
+      text-shadow: 0 0 14px rgba(183, 119, 255, 0.5);
+      opacity: 0.85;
+    }
+    .ember-bar {
+      max-width: 330px;
+      height: 4px;
+      margin: 15px auto 0;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.075);
+      overflow: hidden;
+    }
+    .ember-bar span {
+      display: block;
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #9a58f2 0%, #d783ff 45%, #ffb35e 100%);
+      box-shadow: 0 0 12px rgba(255, 179, 94, 0.55);
+      transition: width 0.9s linear;
+    }
+    .countdown-note {
+      margin: 10px 0 0;
+      color: var(--muted-2);
+      font-size: 0.82rem;
+    }
+    .countdown-open {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin: 4px 0 0;
+      padding: 9px 16px;
+      border: 1px solid rgba(255, 179, 94, 0.3);
+      border-radius: 999px;
+      color: var(--text);
+      font-size: 0.92rem;
+      background: rgba(255, 179, 94, 0.09);
+      box-shadow: 0 0 26px rgba(255, 179, 94, 0.14);
+    }
+    .countdown-open strong { color: var(--amber); font-weight: 700; }
+
+    /* Vor dem Start: die Adresskarte zeigt die noch geschlossene Pforte */
+    .join-card.is-locked .address { color: var(--muted); text-shadow: none; }
+    .join-card.is-locked .copy {
+      cursor: not-allowed;
+      filter: grayscale(0.45) brightness(0.66);
+      box-shadow: 0 4px 0 #3a2a55;
+    }
+    .join-card.is-locked .copy:hover { filter: grayscale(0.45) brightness(0.66); }
+    .join-card.is-locked .copy:active { transform: none; box-shadow: 0 4px 0 #3a2a55; }
+    .join-card.is-locked .whitelist {
+      color: var(--amber);
+      border-color: rgba(255, 179, 94, 0.26);
+      background: rgba(255, 179, 94, 0.075);
+    }
+    .join-card.is-locked .whitelist::before {
+      background: var(--amber);
+      box-shadow: 0 0 8px rgba(255, 179, 94, 0.85);
+    }
+
+    /* Letzte Stunde vor dem Entzünden: das Feuer schürt sich */
+    .scene.scene-eve .fire-glow { animation: emberPulse 2.6s ease-in-out infinite; }
+    .scene.scene-eve #campfire { animation: fireFlicker 1.15s steps(2, end) infinite; }
+    @keyframes emberPulse {
+      0%, 100% { opacity: 0.82; }
+      50% { opacity: 1; }
+    }
+    @keyframes fireFlicker {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.18) saturate(1.08); }
+    }
+
     @media (max-width: 700px) {
       .brand { flex-direction: column; gap: 14px; }
       h1 { white-space: normal; }
@@ -532,6 +666,9 @@
     @media (prefers-reduced-motion: reduce) {
       .sparkle { animation: none; opacity: 0.7; }
       .copy { transition: none; }
+      .ember-bar span { transition: none; }
+      .scene.scene-eve .fire-glow,
+      .scene.scene-eve #campfire { animation: none; }
     }
   </style>
 </head>
@@ -576,7 +713,7 @@
         </g>
       </defs>
 
-      <circle cx="1154" cy="268" r="205" fill="url(#fireGlow)"/>
+      <circle class="fire-glow" cx="1154" cy="268" r="205" fill="url(#fireGlow)"/>
 
       <!-- ferner Wald -->
       <g style="color:#1a1229">
@@ -629,7 +766,7 @@
       </g>
 
       <!-- Campfire -->
-      <g transform="translate(1154 284)">
+      <g id="campfire" transform="translate(1154 284)">
         <ellipse cx="0" cy="40" rx="60" ry="13" fill="#07050c" opacity="0.8"/>
         <g fill="#3a2532">
           <rect x="-26" y="30" width="52" height="8" rx="2" transform="rotate(11)"/>
@@ -666,6 +803,29 @@
         <h1>Purple Hearts</h1>
       </div>
       <p class="tagline"><strong>Willkommen am Lagerfeuer.</strong> Ein ruhiger Platz unter Sternen, ein wärmendes Feuer und eine Welt, die wir gemeinsam entdecken.</p>
+
+      <div class="countdown" id="countdown">
+        <p class="countdown-kicker" id="cd-kicker">Das Lagerfeuer wird entzündet in</p>
+        <div class="countdown-clock" id="cd-clock" role="timer" aria-live="off" aria-label="Countdown bis zum Serverstart">
+          <div class="cd-unit">
+            <span class="cd-digits" id="cd-h">00</span>
+            <span class="cd-label">Std</span>
+          </div>
+          <span class="cd-colon" aria-hidden="true">:</span>
+          <div class="cd-unit">
+            <span class="cd-digits" id="cd-m">00</span>
+            <span class="cd-label">Min</span>
+          </div>
+          <span class="cd-colon" aria-hidden="true">:</span>
+          <div class="cd-unit">
+            <span class="cd-digits" id="cd-s">00</span>
+            <span class="cd-label">Sek</span>
+          </div>
+        </div>
+        <div class="ember-bar" id="cd-bar-wrap" aria-hidden="true"><span id="cd-bar"></span></div>
+        <p class="countdown-note" id="cd-note">Samstag, 19. Dezember 2026 · 16:00 Uhr (MEZ)</p>
+        <p class="countdown-open" id="cd-open" hidden><span aria-hidden="true">✦</span> <strong>Das Feuer brennt</strong> · Server ist offen</p>
+      </div>
     </header>
 
     <div class="pixel-rule" aria-hidden="true">✦</div>
@@ -674,14 +834,14 @@
       <section class="join-card" aria-labelledby="address-kicker">
         <div class="card-top">
           <p class="section-kicker" id="address-kicker">Serveradresse</p>
-          <span class="whitelist">Whitelist aktiv</span>
+          <span class="whitelist" id="card-badge">Whitelist aktiv</span>
         </div>
         <div class="address-row">
           <code class="address" id="address">179.67.238.211:25565</code>
           <button class="copy" id="copy" type="button">Adresse kopieren</button>
         </div>
         <p class="status" id="status" role="status" aria-live="polite"></p>
-        <p class="join-hint">IP und Port in einem · einfach kopieren und im Spiel einfügen.</p>
+        <p class="join-hint" id="join-hint">IP und Port in einem · einfach kopieren und im Spiel einfügen.</p>
       </section>
 
       <section class="steps-card" aria-labelledby="steps-title">
@@ -754,6 +914,88 @@
           done(fallbackCopy());
         }
       });
+
+      /* Countdown bis zum Weltstart: Sa 19.12.2026, 16:00 MEZ (UTC+1) */
+      var START_MS = Date.UTC(2026, 11, 19, 15, 0, 0);
+      var EMBER_WINDOW_MS = 24 * 60 * 60 * 1000; /* Glut-Leiste füllt sich über die letzten 24 Stunden */
+
+      var countdown = document.getElementById("countdown");
+      var clock = document.getElementById("cd-clock");
+      var kicker = document.getElementById("cd-kicker");
+      var barWrap = document.getElementById("cd-bar-wrap");
+      var bar = document.getElementById("cd-bar");
+      var note = document.getElementById("cd-note");
+      var openLine = document.getElementById("cd-open");
+      var card = document.querySelector(".join-card");
+      var badge = document.getElementById("card-badge");
+      var hint = document.getElementById("join-hint");
+      var scene = document.querySelector(".scene");
+      var badgeOpen = badge.textContent;
+      var hintOpen = hint.textContent;
+      var hintLocked = "Das Lagerfeuer wird um 16:00 Uhr entzündet – erst dann ist der Server erreichbar.";
+      var hourEl = document.getElementById("cd-h");
+      var minEl = document.getElementById("cd-m");
+      var secEl = document.getElementById("cd-s");
+      var ticker = null;
+
+      function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+      function paintCountdown(remaining) {
+        var total = Math.max(0, Math.ceil(remaining / 1000));
+        hourEl.textContent = pad2(Math.floor(total / 3600));
+        minEl.textContent = pad2(Math.floor((total % 3600) / 60));
+        secEl.textContent = pad2(total % 60);
+        var progress = 1 - remaining / EMBER_WINDOW_MS;
+        progress = Math.max(0, Math.min(1, progress));
+        bar.style.width = (progress * 100).toFixed(1) + "%";
+        scene.classList.toggle("scene-eve", remaining <= 60 * 60 * 1000);
+      }
+
+      function showLocked(remaining) {
+        countdown.classList.add("is-visible");
+        countdown.classList.remove("is-open");
+        clock.hidden = false;
+        kicker.hidden = false;
+        barWrap.hidden = false;
+        note.hidden = false;
+        openLine.hidden = true;
+        paintCountdown(remaining);
+        card.classList.add("is-locked");
+        badge.textContent = "Öffnet 16:00";
+        hint.textContent = hintLocked;
+        button.disabled = true;
+      }
+
+      function showOpen() {
+        countdown.classList.add("is-visible");
+        countdown.classList.add("is-open");
+        clock.hidden = true;
+        kicker.hidden = true;
+        barWrap.hidden = true;
+        note.hidden = true;
+        openLine.hidden = false;
+        card.classList.remove("is-locked");
+        badge.textContent = badgeOpen;
+        hint.textContent = hintOpen;
+        button.disabled = false;
+        scene.classList.remove("scene-eve");
+      }
+
+      if (Date.now() >= START_MS) {
+        showOpen();
+      } else {
+        showLocked(START_MS - Date.now());
+        ticker = window.setInterval(function () {
+          var remaining = START_MS - Date.now();
+          if (remaining <= 0) {
+            window.clearInterval(ticker);
+            ticker = null;
+            showOpen();
+          } else {
+            showLocked(remaining);
+          }
+        }, 250);
+      }
     }());
   </script>
 </body>
